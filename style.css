@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #23242a;
+    font-family: 'Poppins', sans-serif;
+}
+
+.weather-clock-card {
+    position: relative;
+    width: 380px;
+    height: 420px;
+    background: #1c1c1c;
+    border-radius: 20px;
+    overflow: hidden;
+    color: white;
+    padding: 30px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Animated Border */
+.weather-clock-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 380px;
+    height: 420px;
+    background: linear-gradient(0deg, transparent, transparent, #45f3ff, #45f3ff, #45f3ff);
+    z-index: 1;
+    transform-origin: bottom right;
+    animation: animateBorder 6s linear infinite;
+}
+
+.weather-clock-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 380px;
+    height: 420px;
+    background: linear-gradient(0deg, transparent, transparent, #ff2770, #ff2770, #ff2770);
+    z-index: 1;
+    transform-origin: bottom right;
+    animation: animateBorder 6s linear infinite;
+    animation-delay: -3s;
+}
+
+@keyframes animateBorder {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.card-content {
+    position: absolute;
+    inset: 4px;
+    background: #28292d;
+    border-radius: 16px;
+    z-index: 2;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Weather Section */
+.weather-info {
+    text-align: center;
+}
+
+.location {
+    font-size: 2em;
+    font-weight: 500;
+}
+
+.date {
+    font-size: 0.9em;
+    opacity: 0.7;
+}
+
+.weather-details {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 20px;
+}
+
+.weather-icon {
+    font-size: 4em;
+    /* Simple animation for the icon */
+    animation: floatIcon 3s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(44px); }
+    50% { transform: translateY(-10px); }
+}
+
+.temperature {
+    font-size: 3.5em;
+    font-weight: 600;
+}
+
+.temperature sup {
+    font-size: 0.5em;
+    vertical-align: super;
+}
+
+.description {
+    font-size: 1.2em;
+    text-transform: capitalize;
+    margin-top: 5px;
+}
+
+/* Clock Section */
+.digital-clock {
+    text-align: center;
+    font-size: 3em;
+    font-weight: 600;
+    letter-spacing: 2px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 10px;
+    margin-top: 10px;
+}
